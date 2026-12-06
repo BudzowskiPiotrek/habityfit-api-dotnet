@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
-using Microsoft.EntityFrameworkCore;
 using HabityFit.BLL._07.RoutinesManagement.Dto;
 using HabityFit.DAL._1.Entity;
 using HabityFit.DAL._2.Context;
+using Microsoft.EntityFrameworkCore;
 
 namespace HabityFit.BLL._07.RoutinesManagement
 {
@@ -90,7 +90,7 @@ namespace HabityFit.BLL._07.RoutinesManagement
                 return await _context.SaveChangesAsync() > 0;
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }
