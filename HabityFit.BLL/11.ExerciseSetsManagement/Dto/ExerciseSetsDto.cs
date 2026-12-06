@@ -30,5 +30,8 @@ namespace HabityFit.BLL._11.ExerciseSetsManagement.Dto
 
         [JsonPropertyName("RPE")]
         public double? Rpe { get; set; }
+
+        [JsonPropertyName("COMPLETED")]
+        public bool? Completed { get; set; }
     }
 }

@@ -30,5 +30,9 @@ namespace HabityFit.BLL._09.WorkoutSessionsManagement.Dto
         [MaxLength(ValidationLimits.WorkoutSession.NotesMaxLength)]
         [JsonPropertyName("NOTES")]
         public string? Notes { get; set; }
+
+        [MaxLength(ValidationLimits.WorkoutSession.TitleMaxLength)]
+        [JsonPropertyName("TITLE")]
+        public string? Title { get; set; }
     }
 }

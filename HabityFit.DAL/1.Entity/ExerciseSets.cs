@@ -20,6 +20,9 @@ namespace HabityFit.DAL._1.Entity
         [Column("RPE", Order = 10)]
         public double? Rpe { get; set; }
 
+        [Column("COMPLETED", Order = 11)]
+        public bool Completed { get; set; }
+
         [ForeignKey("WorkoutExerciseId")]
         public required WorkoutExercises WorkoutExercise { get; set; }
     }

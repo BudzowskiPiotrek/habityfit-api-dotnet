@@ -187,6 +187,11 @@ namespace HabityFit.DAL.Migrations
                         .HasColumnName("ID")
                         .HasColumnOrder(1);
 
+                    b.Property<bool>("Completed")
+                        .HasColumnType("boolean")
+                        .HasColumnName("COMPLETED")
+                        .HasColumnOrder(11);
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("CREATED_AT")
@@ -827,6 +832,11 @@ namespace HabityFit.DAL.Migrations
                         .HasColumnType("text")
                         .HasColumnName("NOTES")
                         .HasColumnOrder(9);
+
+                    b.Property<string>("Title")
+                        .HasColumnType("text")
+                        .HasColumnName("TITLE")
+                        .HasColumnOrder(10);
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")

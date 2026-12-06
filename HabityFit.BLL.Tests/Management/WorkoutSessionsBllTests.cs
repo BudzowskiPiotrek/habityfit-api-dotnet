@@ -86,6 +86,7 @@ namespace HabityFit.BLL.Tests.Management
                 Date = DateTime.UtcNow.AddDays(-1),
                 DurationMinutes = 45,
                 Notes = "Created by attacker",
+                Title = "Leg day",
                 UpdatedAt = DateTime.UtcNow
             };
             //---------------------------------------------------------------------------------------------------------------- Act
@@ -94,6 +95,7 @@ namespace HabityFit.BLL.Tests.Management
             result.Should().BeTrue();
             var persisted = await context.WorkoutSessions.SingleAsync();
             persisted.UserId.Should().Be(attackerId);
+            persisted.Title.Should().Be("Leg day");
         }
 
         [Fact]
@@ -110,6 +112,7 @@ namespace HabityFit.BLL.Tests.Management
                 Date = sessionDate,
                 DurationMinutes = 60,
                 Notes = "Original notes",
+                Title = "Original title",
                 CreatedAt = DateTime.UtcNow.AddDays(-2),
                 UpdatedAt = DateTime.UtcNow.AddDays(-1),
                 User = null! // InMemory does not enforce foreign keys.
@@ -125,6 +128,7 @@ namespace HabityFit.BLL.Tests.Management
                 Date = sessionDate,
                 DurationMinutes = 45,
                 Notes = "Updated notes",
+                Title = "Updated title",
                 UpdatedAt = DateTime.UtcNow
             };
             //---------------------------------------------------------------------------------------------------------------- Act
@@ -136,6 +140,7 @@ namespace HabityFit.BLL.Tests.Management
             persisted.UserId.Should().Be(ownerId);
             persisted.DurationMinutes.Should().Be(45);
             persisted.Notes.Should().Be("Updated notes");
+            persisted.Title.Should().Be("Updated title");
         }
 
         [Fact]

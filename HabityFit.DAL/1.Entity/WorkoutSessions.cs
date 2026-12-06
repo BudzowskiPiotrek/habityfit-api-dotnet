@@ -18,6 +18,9 @@ namespace HabityFit.DAL._1.Entity
         [Column("NOTES", Order = 9)]
         public string? Notes { get; set; }
 
+        [Column("TITLE", Order = 10)]
+        public string? Title { get; set; }
+
         [ForeignKey("UserId")]
         public required Users User { get; set; }
     }

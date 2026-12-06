@@ -42,6 +42,7 @@ namespace HabityFit.BLL._0.Common
         public static class WorkoutSession
         {
             public const int NotesMaxLength = 1000;
+            public const int TitleMaxLength = 100;
         }
     }
 }
