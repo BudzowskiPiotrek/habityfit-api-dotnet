@@ -21,7 +21,9 @@ namespace HabityFit.BLL.Tests.Management
 
         public RoutineBllTests()
         {
-            var config = new MapperConfiguration(cfg => cfg.AddProfile<MappingProfile>());
+            var config = new MapperConfiguration(
+                cfg => cfg.AddProfile<MappingProfile>(),
+                Microsoft.Extensions.Logging.Abstractions.NullLoggerFactory.Instance);
             _mapper = config.CreateMapper();
         }
 

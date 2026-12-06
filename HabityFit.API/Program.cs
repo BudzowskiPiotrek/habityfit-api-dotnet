@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using HabityFit.BLL._0.Common;
+﻿using HabityFit.BLL._0.Common;
 using HabityFit.BLL._0.Infrastructure;
 using HabityFit.BLL._0.Sync;
 using HabityFit.BLL._02.UserRelationManagement;
@@ -62,10 +61,8 @@ builder.Services.AddDbContext<HabityFitDbContext>(options =>
 builder.Services.AddDbContext<PageDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("PostgreConnectionPage")));
 //------------------------------------------------------------------------------------------ Configure AutoMapper -----------------------------
-builder.Services.AddSingleton(provider => new MapperConfiguration(cfg =>
-{
-    cfg.AddProfile(new MappingProfile());
-}).CreateMapper());
+builder.Services.AddAutoMapper(cfg =>
+{ cfg.LicenseKey = builder.Configuration["AppSettings:AutoMapperLicenseKey"]; }, typeof(MappingProfile).Assembly);
 //------------------------------------------------------------------------------------------ Dependency Injection for BLL and Services --------
 builder.Services.AddScoped<IUserBll, UserBll>();
 builder.Services.AddScoped<IRoutineBll, RoutineBll>();
