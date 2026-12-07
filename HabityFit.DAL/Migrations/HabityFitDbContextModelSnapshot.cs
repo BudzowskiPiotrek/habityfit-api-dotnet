@@ -17,7 +17,7 @@ namespace HabityFit.DAL.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.24")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -81,7 +81,7 @@ namespace HabityFit.DAL.Migrations
 
                     b.HasIndex("IdUser", "UpdatedAt");
 
-                    b.ToTable("BODY_MEASUREMENTS", (string)null);
+                    b.ToTable("BODY_MEASUREMENTS");
                 });
 
             modelBuilder.Entity("HabityFit.DAL._1.Entity.Exercise", b =>
@@ -123,6 +123,11 @@ namespace HabityFit.DAL.Migrations
                         .HasColumnName("NAME")
                         .HasColumnOrder(6);
 
+                    b.Property<string>("Position")
+                        .HasColumnType("text")
+                        .HasColumnName("POSITION")
+                        .HasColumnOrder(10);
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("UPDATED_AT")
@@ -132,7 +137,7 @@ namespace HabityFit.DAL.Migrations
 
                     b.HasIndex("UpdatedAt");
 
-                    b.ToTable("EXERCISE", (string)null);
+                    b.ToTable("EXERCISE");
                 });
 
             modelBuilder.Entity("HabityFit.DAL._1.Entity.ExerciseMuscleGroup", b =>
@@ -176,7 +181,7 @@ namespace HabityFit.DAL.Migrations
 
                     b.HasIndex("UpdatedAt");
 
-                    b.ToTable("EXERCISE_MUSCLE_GROUP", (string)null);
+                    b.ToTable("EXERCISE_MUSCLE_GROUP");
                 });
 
             modelBuilder.Entity("HabityFit.DAL._1.Entity.ExerciseSets", b =>
@@ -238,7 +243,7 @@ namespace HabityFit.DAL.Migrations
 
                     b.HasIndex("WorkoutExerciseId");
 
-                    b.ToTable("EXERCISE_SETS", (string)null);
+                    b.ToTable("EXERCISE_SETS");
                 });
 
             modelBuilder.Entity("HabityFit.DAL._1.Entity.FeedEvent", b =>
@@ -297,7 +302,7 @@ namespace HabityFit.DAL.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("FEED_EVENTS", (string)null);
+                    b.ToTable("FEED_EVENTS");
                 });
 
             modelBuilder.Entity("HabityFit.DAL._1.Entity.Logs", b =>
@@ -339,7 +344,7 @@ namespace HabityFit.DAL.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("LOGS", (string)null);
+                    b.ToTable("LOGS");
                 });
 
             modelBuilder.Entity("HabityFit.DAL._1.Entity.MuscleGroup", b =>
@@ -390,7 +395,7 @@ namespace HabityFit.DAL.Migrations
 
                     b.HasIndex("UpdatedAt");
 
-                    b.ToTable("MUSCLE_GROUP", (string)null);
+                    b.ToTable("MUSCLE_GROUP");
                 });
 
             modelBuilder.Entity("HabityFit.DAL._1.Entity.RoutineExercises", b =>
@@ -459,7 +464,7 @@ namespace HabityFit.DAL.Migrations
 
                     b.HasIndex("UpdatedAt");
 
-                    b.ToTable("ROUTINE_Exercises", (string)null);
+                    b.ToTable("ROUTINE_Exercises");
                 });
 
             modelBuilder.Entity("HabityFit.DAL._1.Entity.RoutineRequests", b =>
@@ -515,7 +520,7 @@ namespace HabityFit.DAL.Migrations
 
                     b.HasIndex("SenderId", "UpdatedAt");
 
-                    b.ToTable("ROUTINE_REQUESTS", (string)null);
+                    b.ToTable("ROUTINE_REQUESTS");
                 });
 
             modelBuilder.Entity("HabityFit.DAL._1.Entity.Routines", b =>
@@ -563,7 +568,7 @@ namespace HabityFit.DAL.Migrations
 
                     b.HasIndex("UserId", "UpdatedAt");
 
-                    b.ToTable("ROUTINES", (string)null);
+                    b.ToTable("ROUTINES");
                 });
 
             modelBuilder.Entity("HabityFit.DAL._1.Entity.Users", b =>
@@ -629,9 +634,12 @@ namespace HabityFit.DAL.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Email")
+                        .IsUnique();
+
                     b.HasIndex("UpdatedAt");
 
-                    b.ToTable("USERS", (string)null);
+                    b.ToTable("USERS");
                 });
 
             modelBuilder.Entity("HabityFit.DAL._1.Entity.UsersInvitations", b =>
@@ -692,9 +700,12 @@ namespace HabityFit.DAL.Migrations
 
                     b.HasIndex("SenderUserId");
 
+                    b.HasIndex("Token")
+                        .IsUnique();
+
                     b.HasIndex("UpdatedAt");
 
-                    b.ToTable("USER_INVITATIONS", (string)null);
+                    b.ToTable("USER_INVITATIONS");
                 });
 
             modelBuilder.Entity("HabityFit.DAL._1.Entity.UsersRelations", b =>
@@ -743,7 +754,7 @@ namespace HabityFit.DAL.Migrations
 
                     b.HasIndex("UserId", "UpdatedAt");
 
-                    b.ToTable("USERS_RELATIONS", (string)null);
+                    b.ToTable("USERS_RELATIONS");
                 });
 
             modelBuilder.Entity("HabityFit.DAL._1.Entity.WorkoutExercises", b =>
@@ -797,7 +808,7 @@ namespace HabityFit.DAL.Migrations
 
                     b.HasIndex("UpdatedAt");
 
-                    b.ToTable("WORKOUT_EXERCISES", (string)null);
+                    b.ToTable("WORKOUT_EXERCISES");
                 });
 
             modelBuilder.Entity("HabityFit.DAL._1.Entity.WorkoutSessions", b =>
@@ -854,7 +865,7 @@ namespace HabityFit.DAL.Migrations
 
                     b.HasIndex("UserId", "UpdatedAt");
 
-                    b.ToTable("WORKOUT_SESSIONS", (string)null);
+                    b.ToTable("WORKOUT_SESSIONS");
                 });
 
             modelBuilder.Entity("HabityFit.DAL._1.Entity.BodyMeasurements", b =>

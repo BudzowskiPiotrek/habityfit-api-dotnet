@@ -16,5 +16,8 @@ namespace HabityFit.DAL._1.Entity
 
         [Column("EQUIPMENT_TYPE", Order = 9)]
         public string? EquipmentType { get; set; }
+
+        [Column("POSITION", Order = 10)]
+        public string? Position { get; set; }
     }
 }

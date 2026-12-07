@@ -32,5 +32,8 @@ namespace HabityFit.BLL._04.ExercisesManagement.Dto
 
         [JsonPropertyName("EQUIPMENT_TYPE")]
         public string? EquipmentType { get; set; }
+
+        [JsonPropertyName("POSITION")]
+        public string? Position { get; set; }
     }
 }
